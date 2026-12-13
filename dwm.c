@@ -2143,6 +2143,8 @@ main(int argc, char *argv[])
 		die("pledge");
 #endif /* __OpenBSD__ */
 	scan();
+	for (size_t i = 0; i < LENGTH(autostart); i++)
+		spawn(&(Arg){ .v = autostart[i] });
 	run();
 	cleanup();
 	XCloseDisplay(dpy);

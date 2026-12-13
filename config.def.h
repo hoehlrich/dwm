@@ -49,7 +49,7 @@ static const char *colors[][3]      = {
 };
 
 /* tagging */
-static const char *tags[] = { "  ", "  ", " 󰈙 ", "  ", "  ", "  ", "  ", "  ", "  " };
+static const char *tags[] = { "  ", "  ", " 󰈙 ", "  ", " 󰛄 ", " 󰚩 ", " 󰑴 ", "  ", "  "};
 
 static const unsigned int ulinepad	   = 5;	/* horizontal padding between the underline and tag */
 static const unsigned int ulinestroke  = 2;	/* thickness / height of the underline */
@@ -64,6 +64,11 @@ static const Rule rules[] = {
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
+	{ "qutebrowser",          NULL, NULL, 1 << 1,       0,           -1 },
+	{ "com.anthropic.Claude", NULL, NULL, 1 << 4,       0,           -1 },
+	{ "grok-bot",             NULL, NULL, 1 << 5,       0,           -1 },
+	{ "canvas-tui",           NULL, NULL, 1 << 6,       0,           -1 },
+	{ "Chromium",             NULL, NULL, 1 << 7,       0,           -1 },
 };
 
 /* layout(s) */
@@ -96,22 +101,34 @@ static const Layout layouts[] = {
 static const char *dmenucmd[] = { "dmenu_run", "-fn", dmenufont, "-h", "30", NULL };
 static const char *termcmd[]  = { "st", NULL };
 static const char *editorcmd[] = { "st", "nvim", NULL };
-static const char *browsercmd[] = { "firefox", NULL };
-static const char *spotifycmd[] = { "st", "spt", NULL };
+static const char *chromiumcmd[] = { "chromium", NULL };
+static const char *qutebrowsercmd[] = { "qutebrowser", NULL };
+static const char *spotifycmd[] = { "st", "spotatui", NULL };
 static const char *fbcmd[] = { "st", "ranger", NULL };
-static const char *canvascmd[] = { "st", "canvas-tui", NULL };
-static const char *recipecmd[] = { "st", "nvim", "/home/henry/docs/notebook/personal/recipes/index.md" };
+static const char *canvascmd[] = { "st", "-c", "canvas-tui", "canvas-tui", NULL };
+static const char *recipecmd[] = { "st", "nvim", "/home/henry/docs/notebook/personal/recipes/index.md", NULL };
+static const char *todocmd[] = { "st", "nvim", "/home/henry/docs/notebook/todo.md", NULL };
+static const char *matlabcmd[] = { "sh", "-c", "export LD_PRELOAD=/usr/lib/libstdc++.so.6:/usr/lib/libfreetype.so; export QT_QPA_PLATFORM=xcb; matlab -desktop", NULL };
+static const char *claudecmd[] = { "claude-desktop", NULL };
+static const char *grokbotcmd[] = { "grok-bot", NULL };
+
+/* launched once when dwm starts; tag placement comes from rules[] above */
+static const char **autostart[] = { qutebrowsercmd, chromiumcmd, claudecmd, grokbotcmd };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
-	{ MODKEY,                       XK_f,      spawn,          {.v = browsercmd } },
+	{ MODKEY,                       XK_f,      spawn,          {.v = chromiumcmd } },
+    { MODKEY,                       XK_q,      spawn,          {.v = qutebrowsercmd } },
 	{ MODKEY,                       XK_v,      spawn,          {.v = editorcmd } },
-	{ MODKEY,                       XK_s,      spawn,          {.v = spotifycmd } },
 	{ MODKEY|ShiftMask,             XK_r,      spawn,          {.v = recipecmd } },
+	{ MODKEY|ShiftMask,             XK_t,      spawn,          {.v = todocmd } },
 	{ MODKEY,                       XK_r,      spawn,          {.v = fbcmd } },
-    { MODKEY,                       XK_c,      spawn,          {.v = canvascmd } },
+    { MODKEY,                       XK_s,      spawn,          {.v = canvascmd } },
+    { MODKEY|ShiftMask,             XK_m,      spawn,          {.v = matlabcmd } },
+    { MODKEY,                       XK_c,      spawn,          {.v = claudecmd } },
+    { MODKEY,                       XK_g,      spawn,          {.v = grokbotcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
